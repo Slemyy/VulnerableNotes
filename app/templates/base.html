@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VulnerableNotes{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-cream:       #fdf6ec;
+            --bg-lavender:    #ede7fb;
+            --bg-pink:        #fce4ec;
+            --bg-mint:        #e8f5e9;
+            --surface:        #ffffff;
+            --black:          #1a1a1a;
+            --text:           #1a1a1a;
+            --text-muted:     #5a5a5a;
+            --accent-lime:    #c6f526;
+            --accent-orange:  #ff6b2b;
+            --accent-violet:  #a855f7;
+            --accent-cyan:    #22d3ee;
+            --accent-pink:    #f472b6;
+            --accent-red:     #ef4444;
+            --border:         3px solid var(--black);
+            --shadow:         5px 5px 0px 0px var(--black);
+            --shadow-sm:      3px 3px 0px 0px var(--black);
+            --shadow-hover:   7px 7px 0px 0px var(--black);
+            --radius:         12px;
+            --font-display:   'Space Mono', monospace;
+            --font-body:      'Inter', -apple-system, sans-serif;
+            --transition:     all 0.15s ease;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-cream);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        a { color: var(--text); text-decoration-color: var(--accent-lime); text-underline-offset: 3px; }
+        a:hover { text-decoration-color: var(--accent-orange); }
+
+        .nav {
+            background: var(--black);
+            border-bottom: 4px solid var(--accent-lime);
+            padding: 0 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 64px;
+            gap: 1rem;
+        }
+        .nav__brand {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-lime);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+        .nav__brand:hover { color: #fff; }
+        .nav__links { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
+        .nav__link {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.4rem 0.75rem;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .nav__link:hover {
+            color: var(--black);
+            background: var(--accent-lime);
+            border-color: var(--accent-lime);
+        }
+        .nav__link--active {
+            background: rgba(198, 245, 38, 0.15);
+            color: var(--accent-lime);
+            border-color: rgba(198, 245, 38, 0.3);
+        }
+        .nav__link--accent {
+            background: var(--accent-orange);
+            color: var(--black);
+            font-weight: 700;
+            border-color: var(--accent-orange);
+        }
+        .nav__link--accent:hover {
+            background: #fff;
+            border-color: #fff;
+        }
+        .nav__user {
+            color: #888;
+            font-size: 0.8rem;
+            font-family: var(--font-display);
+        }
+
+        .nav__toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+        .nav__toggle span { display: block; width: 24px; height: 3px; background: #fff; margin: 4px 0; border-radius: 2px; transition: var(--transition); }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .brutal-card {
+            background: var(--surface);
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .brutal-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: var(--card-accent, var(--accent-lime));
+        }
+        .brutal-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translate(-2px, -2px);
+        }
+        .brutal-card h2, .brutal-card h3 {
+            font-family: var(--font-display);
+            line-height: 1.3;
+        }
+
+        .brutal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1.4rem;
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--black);
+            background: var(--btn-bg, var(--accent-lime));
+            border: 3px solid var(--black);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+        .brutal-btn:hover {
+            box-shadow: var(--shadow);
+            transform: translate(-2px, -2px);
+        }
+        .brutal-btn:active {
+            box-shadow: 0 0 0 0 var(--black);
+            transform: translate(3px, 3px);
+        }
+        .brutal-btn--sm {
+            padding: 0.4rem 0.9rem;
+            font-size: 0.8rem;
+        }
+        .brutal-btn--block { width: 100%; justify-content: center; }
+        .btn-icon { font-size: 1.1em; }
+
+        .brutal-field { margin-bottom: 1.2rem; }
+        .brutal-label {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .brutal-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--text);
+            background: var(--surface);
+            border: var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            outline: none;
+        }
+        .brutal-input:focus {
+            box-shadow: var(--shadow);
+            border-color: var(--accent-violet);
+            transform: translate(-1px, -1px);
+        }
+        .brutal-textarea {
+            min-height: 180px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .brutal-alert {
+            padding: 0.9rem 1.2rem;
+            border: var(--border);
+            border-radius: 10px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .brutal-alert--error   { background: #fde2e2; border-color: var(--accent-red); }
+        .brutal-alert--success { background: #d1fae5; border-color: #10b981; }
+        .brutal-alert--warning { background: #fef9c3; border-color: #f59e0b; }
+        .brutal-alert--info    { background: #e0f2fe; border-color: var(--accent-cyan); }
+
+        .brutal-badge {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--black);
+            background: var(--badge-bg, var(--accent-orange));
+            border: 2px solid var(--black);
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .brutal-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            font-size: 0.9rem;
+        }
+        .brutal-table th {
+            background: var(--black);
+            color: var(--accent-lime);
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.8rem 1rem;
+            text-align: left;
+        }
+        .brutal-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 2px solid #eee;
+            background: var(--surface);
+        }
+        .brutal-table tr:last-child td { border-bottom: none; }
+        .brutal-table tr:hover td { background: var(--bg-cream); }
+
+        .note-card {
+            --card-accent: var(--accent-lime);
+            cursor: default;
+        }
+        .note-card__title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .note-card__title a {
+            text-decoration: none;
+            color: var(--text);
+            transition: var(--transition);
+        }
+        .note-card__title a:hover { color: var(--accent-orange); }
+        .note-card__body {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+        .note-card__meta {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            color: #999;
+            text-transform: uppercase;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .page-header h1 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+
+        .search-bar {
+            display: flex;
+            gap: 0.75rem;
+            align-items: stretch;
+        }
+        .search-bar .brutal-input {
+            flex: 1;
+            margin: 0;
+        }
+
+        .warning-banner {
+            background: var(--accent-orange);
+            color: var(--black);
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .auth-card {
+            max-width: 460px;
+            margin: 3rem auto;
+            --card-accent: var(--accent-violet);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 3px dashed #ccc;
+            margin-top: 2rem;
+        }
+        .footer a { color: var(--accent-orange); }
+
+        @media (min-width: 640px) {
+            .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 900px) {
+            .page-header h1 { font-size: 2.2rem; }
+        }
+
+        @media (max-width: 639px) {
+            .nav__links { display: none; flex-direction: column; width: 100%; padding: 1rem 0; gap: 0.25rem; }
+            .nav__links.open { display: flex; }
+            .nav__inner { flex-wrap: wrap; }
+            .nav__toggle { display: block; }
+            .nav__link { width: 100%; text-align: center; padding: 0.6rem; }
+            .container { padding: 1.25rem 1rem 3rem; }
+            .brutal-card { padding: 1.2rem; }
+            .page-header h1 { font-size: 1.4rem; }
+            .search-bar { flex-direction: column; }
+        }
+
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mono { font-family: var(--font-display); }
+        .text-muted { color: var(--text-muted); }
+        .text-sm { font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav__inner">
+            <a class="nav__brand" href="/">⌘ VulnerableNotes</a>
+
+            <button class="nav__toggle" onclick="document.querySelector('.nav__links').classList.toggle('open')" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav__links">
+                {% if user is defined and user %}
+                    <a class="nav__link" href="/notes">Заметки</a>
+                    <a class="nav__link" href="/notes/search/query">Поиск</a>
+                    {% if user.is_admin %}
+                    <a class="nav__link" href="/admin">Админ панель</a>
+                    {% endif %}
+                    <span class="nav__user">{{ user.email }}</span>
+                    <a class="nav__link nav__link--accent" href="/logout">Выйти</a>
+                {% else %}
+                    <a class="nav__link" href="/login">Войти</a>
+                    <a class="nav__link nav__link--accent" href="/register">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        Преднамеренно уязвимое · Создано для <a href="#">Обучения DevSecOps</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{% macro brutal_btn(text, link="#", color="var(--accent-lime)", type="link", extra_class="", icon="") %}
+{% if type == "submit" %}
+<button type="submit"
+    class="brutal-btn {{ extra_class }}"
+    style="--btn-bg: {{ color }};">
+    {% if icon %}<span class="btn-icon">{{ icon }}</span>{% endif %}
+    {{ text }}
+</button>
+{% else %}
+<a href="{{ link }}"
+   class="brutal-btn {{ extra_class }}"
+   style="--btn-bg: {{ color }};">
+    {% if icon %}<span class="btn-icon">{{ icon }}</span>{% endif %}
+    {{ text }}
+</a>
+{% endif %}
+{% endmacro %}
+
+
+{% macro brutal_card(accent="var(--accent-lime)", extra_class="") %}
+<div class="brutal-card {{ extra_class }}" style="--card-accent: {{ accent }};">
+    {{ caller() }}
+</div>
+{% endmacro %}
+
+
+{% macro brutal_input(name, label="", type="text", placeholder="", value="", required=true) %}
+<div class="brutal-field">
+    {% if label %}<label class="brutal-label" for="{{ name }}">{{ label }}</label>{% endif %}
+    <input
+        type="{{ type }}"
+        id="{{ name }}"
+        name="{{ name }}"
+        class="brutal-input"
+        placeholder="{{ placeholder }}"
+        value="{{ value }}"
+        {% if required %}required{% endif %}
+    >
+</div>
+{% endmacro %}
+
+
+{% macro brutal_textarea(name, label="", placeholder="", value="", required=true) %}
+<div class="brutal-field">
+    {% if label %}<label class="brutal-label" for="{{ name }}">{{ label }}</label>{% endif %}
+    <textarea
+        id="{{ name }}"
+        name="{{ name }}"
+        class="brutal-input brutal-textarea"
+        placeholder="{{ placeholder }}"
+        {% if required %}required{% endif %}
+    >{{ value }}</textarea>
+</div>
+{% endmacro %}
+
+
+{% macro brutal_badge(text, color="var(--accent-orange)") %}
+<span class="brutal-badge" style="--badge-bg: {{ color }};">{{ text }}</span>
+{% endmacro %}
+
+
+{% macro brutal_alert(message, type="error") %}
+{% if message %}
+<div class="brutal-alert brutal-alert--{{ type }}">
+    {{ message }}
+</div>
+{% endif %}
+{% endmacro %}
