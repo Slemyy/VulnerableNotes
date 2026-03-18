@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import brutal_btn, brutal_input, brutal_textarea %}
+{% block title %}Заметка — VulnerableNotes{% endblock %}
+
+{% block content %}
+<div class="brutal-card" style="max-width: 720px; margin: 1rem auto; --card-accent: {% if action == 'Create' %}var(--accent-lime){% else %}var(--accent-orange){% endif %};">
+    <h2 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 1.2rem;">
+        {% if action == 'Create' %}Создание{% else %}Редактирование{% endif %} заметки
+    </h2>
+
+    <form method="POST"
+          action="{% if note %}/notes/{{ note.id }}/edit{% else %}/notes/new/create{% endif %}">
+
+        {{ brutal_input("title", "Заголовок", "text", "Моя классная заметка", note.title if note else "") }}
+        {{ brutal_textarea("content", "Содержание", "Напишите вашу заметку здесь… (HTML разрешен)", note.content if note else "") }}
+
+        <div class="actions">
+            {{ brutal_btn("Сохранить", type="submit", color="var(--accent-lime)") }}
+            {{ brutal_btn("Отмена", "/notes", "var(--surface)") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import brutal_btn, brutal_input, brutal_alert %}
+{% block title %}Войти — VulnerableNotes{% endblock %}
+
+{% block content %}
+<div class="brutal-card auth-card" style="--card-accent: var(--accent-violet);">
+    <h2 style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 0.3rem;">Вход</h2>
+    <p class="text-muted text-sm mb-2">С возвращением. Введите свои данные.</p>
+
+    {{ brutal_alert(error|default(""), "error") }}
+
+    <form method="POST" action="/login">
+        {{ brutal_input("email", "Почта", "email", "you@example.com") }}
+        {{ brutal_input("password", "Пароль", "password", "••••••••") }}
+        {{ brutal_btn("Войти", type="submit", color="var(--accent-lime)", extra_class="brutal-btn--block") }}
+    </form>
+
+    <p class="text-center mt-2 text-sm text-muted">
+        Нет аккаунта?
+        <a href="/register" style="color: var(--accent-orange); font-weight: 700;">Зарегистрироваться</a>
+    </p>
+</div>
+{% endblock %}

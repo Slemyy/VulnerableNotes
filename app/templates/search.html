@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "macros.html" import brutal_btn, brutal_badge %}
+{% block title %}Поиск — VulnerableNotes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Поиск заметок</h1>
+</div>
+
+<div class="brutal-card mb-3" style="--card-accent: var(--accent-cyan);">
+    <form method="GET" action="/notes/search/query" class="search-bar">
+        <input type="text" name="q" value="{{ query }}"
+               class="brutal-input"
+               placeholder="Поиск заметок…">
+        {{ brutal_btn("Поиск", type="submit", color="var(--accent-cyan)") }}
+    </form>
+</div>
+
+{% if query %}
+<div class="page-header">
+    <h2 class="section-title">
+        Результаты для "{{ query }}"
+        {{ brutal_badge(results | length ~ " найдено", "var(--accent-lime)") }}
+    </h2>
+</div>
+
+    {% if results %}
+    <div class="grid-2">
+        {% for r in results %}
+        <div class="brutal-card note-card" style="--card-accent: {% if loop.index is divisibleby 2 %}var(--accent-orange){% else %}var(--accent-violet){% endif %};">
+            <div class="note-card__title">
+                <a href="/notes/{{ r.id }}">{{ r.title }}</a>
+            </div>
+            <div class="note-card__body">{{ r.content | safe | truncate(160) }}</div>
+            <div class="note-card__meta">
+                {{ brutal_badge("owner: " ~ r.owner_id, "var(--accent-cyan)") }}
+                &nbsp; {{ r.created_at }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="brutal-card text-center" style="--card-accent: var(--accent-orange); padding: 2.5rem;">
+        <div style="margin-bottom: 0.5rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 3.5rem; height: 3.5rem; margin: 0 auto; color: var(--black);">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+        </div>
+        <p class="text-muted">Результаты не найдены. Попробуйте другой запрос.</p>
+    </div>
+    {% endif %}
+{% endif %}
+{% endblock %}

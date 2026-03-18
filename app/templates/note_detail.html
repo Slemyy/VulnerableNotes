@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros.html" import brutal_btn, brutal_badge, brutal_alert %}
+{% block title %}{{ note.title if note else "Не найдено" }} — VulnerableNotes{% endblock %}
+
+{% block content %}
+{{ brutal_alert(error|default(""), "error") }}
+
+{% if note %}
+<div class="brutal-card" style="--card-accent: var(--accent-violet); padding: 2rem;">
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        {{ brutal_badge("#" ~ note.id, "var(--accent-lime)") }}
+        {{ brutal_badge("Создатель: " ~ note.owner_id, "var(--accent-cyan)") }}
+    </div>
+
+    <h1 style="font-family: var(--font-display); font-size: 1.8rem; letter-spacing: -1px; margin-bottom: 1rem; line-height: 1.25;">
+        {{ note.title }}
+    </h1>
+
+    <hr style="border: none; border-top: 3px dashed #ddd; margin: 1rem 0;">
+
+    <div class="note-card__body" style="font-size: 1.05rem; line-height: 1.7; min-height: 80px;">
+        {{ note.content | safe }}
+    </div>
+
+    <div class="note-card__meta mt-2" style="padding-top: 1rem; border-top: 2px solid #eee;">
+        Создано: {{ note.created_at }} &bull; Обновлено: {{ note.updated_at }}
+    </div>
+
+    <div class="actions">
+        {% if note.owner_id == (request.cookies.get("user_id", "")|int) or request.cookies.get("role") == "admin" %}
+        {{ brutal_btn("Изменить", "/notes/" ~ note.id ~ "/edit", "var(--accent-orange)") }}
+        <form method="POST" action="/notes/{{ note.id }}/delete" style="display:inline;">
+            {{ brutal_btn("Удалить", type="submit", color="var(--accent-red)", extra_class="") }}
+        </form>
+        {% endif %}
+        {{ brutal_btn("Назад", "/notes", "var(--surface)") }}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

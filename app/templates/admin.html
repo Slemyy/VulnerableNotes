@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "macros.html" import brutal_badge %}
+{% block title %}Панель администратора — VulnerableNotes{% endblock %}
+
+{% block content %}
+
+<div class="grid-2 mb-3">
+    <div class="brutal-card text-center" style="--card-accent: var(--accent-lime);">
+        <div style="font-size: 2.8rem; font-family: var(--font-display); font-weight: 700; line-height: 1;">{{ total_users }}</div>
+        <div class="text-muted text-sm mt-1" style="font-family: var(--font-display); text-transform: uppercase;">Всего пользователей</div>
+    </div>
+    <div class="brutal-card text-center" style="--card-accent: var(--accent-orange);">
+        <div style="font-size: 2.8rem; font-family: var(--font-display); font-weight: 700; line-height: 1;">{{ total_notes }}</div>
+        <div class="text-muted text-sm mt-1" style="font-family: var(--font-display); text-transform: uppercase;">Всего заметок</div>
+    </div>
+</div>
+
+<div class="brutal-card mb-3" style="--card-accent: var(--accent-violet); overflow-x: auto;">
+    <h2 class="section-title">Все пользователи</h2>
+    <table class="brutal-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Почта</th>
+                <th>Роль</th>
+                <th>Создан</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ brutal_badge("#" ~ u.id, "var(--accent-lime)") }}</td>
+                <td style="font-weight: 600;">{{ u.email }}</td>
+                <td>{% if u.is_admin %}{{ brutal_badge("АДМИН", "var(--accent-orange)") }}{% else %}{{ brutal_badge("пользователь", "var(--bg-lavender)") }}{% endif %}</td>
+                <td class="text-muted text-sm mono">{{ u.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="brutal-card" style="--card-accent: var(--accent-cyan); overflow-x: auto;">
+    <h2 class="section-title">Все заметки</h2>
+    <table class="brutal-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>ID владельца</th>
+                <th>Создано</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for n in notes %}
+            <tr>
+                <td>{{ brutal_badge("#" ~ n.id, "var(--accent-lime)") }}</td>
+                <td><a href="/notes/{{ n.id }}" style="font-weight: 600;">{{ n.title }}</a></td>
+                <td>{{ brutal_badge("пользователь " ~ n.owner_id, "var(--accent-cyan)") }}</td>
+                <td class="text-muted text-sm mono">{{ n.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
