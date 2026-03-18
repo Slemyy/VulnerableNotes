@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "vulnerable-notes"
+version = "0.1.0"
+description = "Vulnerable note-taking app for DevSecOps training"
+authors = ["Kirill Abroshin <kirill@notes.local>"]
+readme = "README.md"
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.32.0"}
+sqlalchemy = "^2.0.0"
+jinja2 = "^3.1.0"
+python-multipart = "^0.0.12"
+PyYAML = "5.3"
+requests = "2.25.0"
+urllib3 = "1.26.5"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
